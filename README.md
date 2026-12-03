@@ -1,10 +1,48 @@
 # Launch Rehearsal
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 A skill that dress-rehearses your customer funnel before launch.
 
 It builds 5 buyer personas from your real customer data, sends one sub-agent per persona through your ad, landing page, signup, checkout and welcome email (phone and laptop), logs every point of friction with screenshots, fixes issues on a **preview copy** of your site, and re-runs until every persona reaches its goal cleanly twice in a row (or 5 rounds).
 
 It never deploys to production and never makes real purchases.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Customer data] --> B[5 personas]
+  B --> C[Parallel walks<br/>phone + laptop]
+  C --> D[Findings table]
+  D --> E[Fix on preview]
+  E --> C
+  C --> F{Clean × 2<br/>or 5 rounds?}
+  F -->|yes| G[Final report]
+  F -->|no| E
+```
+
+## Sample output
+
+After round 1 you get persona cards and a friction log like this (anonymized):
+
+**Persona: Maya — Ops lead at a 40-person SaaS**
+| Field | Content |
+|---|---|
+| Goal | Start a trial without talking to sales |
+| Context | Phone first, 8 minutes, medium technical comfort |
+| Leave triggers | Pricing behind a form; unclear what “seats” means; checkout asks for card before value |
+| Evidence | 12 recent Stripe trials; 3 call notes mentioning “self-serve” |
+
+**Findings (excerpt)**
+
+| # | Step | Issue | Severity | Personas | Device | Proposed fix |
+|---|---|---|---|---|---|---|
+| 1 | Landing | CTA says “Book a demo”; Maya wants self-serve trial | Blocker | Maya, Jordan | Phone, laptop | Add “Start free trial” primary CTA; demote demo |
+| 2 | Checkout | “Seats” unexplained; defaults to 5 | Major | Maya, Priya | Laptop | Inline helper + default to 1 |
+| 3 | Welcome email | Subject is generic; no next-step link | Minor | All 5 | — | Personalize subject; deep-link to setup |
+
+Round 2 re-walks the preview. Stop when every persona hits its goal with no Blocker/Major findings twice in a row — or after 5 rounds.
 
 ## What it needs
 
