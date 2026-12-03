@@ -113,3 +113,7 @@ Ask: **"Run a launch rehearsal on my funnel."** Have ready:
 ## License
 
 MIT
+
+---
+
+Made with love by the modest geniuses at [MEDL Mobile](https://medlmobile.com).
